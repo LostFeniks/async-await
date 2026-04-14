@@ -1,6 +1,5 @@
 module.exports = {
   testEnvironment: 'jsdom',
-  setupFilesAfterEnv: ['./tests/setup.js'],
   transform: {
     '^.+\\.js$': 'babel-jest',
   },
@@ -11,12 +10,17 @@ module.exports = {
     'src/**/*.js',
     '!src/index.js',
   ],
+  coveragePathIgnorePatterns: [
+    '/node_modules/',
+    '/tests/',
+  ],
   coverageThreshold: {
     global: {
-      branches: 80,
-      functions: 80,
-      lines: 80,
-      statements: 80,
+      branches: 95,
+      functions: 95,
+      lines: 95,
+      statements: 95,
     },
   },
+  setupFilesAfterEnv: ['<rootDir>/tests/setup.js'],
 };

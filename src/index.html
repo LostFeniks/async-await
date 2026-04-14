@@ -3,13 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Async/Await Demo</title>
+    <title>Async/Await Demo - Game Saving Loader</title>
 </head>
 <body>
     <div class="container">
-        <h1>User Repository Viewer</h1>
-        <input type="text" id="username" placeholder="Enter GitHub username" value="octocat">
-        <button id="fetchBtn">Fetch Repositories</button>
+        <h1>User Repository Viewer & Game Saving Loader</h1>
+        
+        <div class="section">
+            <h2>GitHub User Repositories</h2>
+            <input type="text" id="username" placeholder="Enter GitHub username" value="octocat">
+            <button id="fetchBtn">Fetch Repositories</button>
+        </div>
+        
+        <div class="section">
+            <h2>Game Saving Loader (Async/Await Demo)</h2>
+            <button id="gameSavingBtn">Load Game Saving</button>
+        </div>
+        
         <div id="result"></div>
     </div>
 </body>

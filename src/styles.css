@@ -5,6 +5,19 @@
     font-family: Arial, sans-serif;
 }
 
+.section {
+    margin-bottom: 30px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.section h2 {
+    margin-top: 0;
+    color: #333;
+}
+
 input {
     padding: 10px;
     font-size: 16px;
@@ -21,6 +34,7 @@ button {
     border: none;
     border-radius: 4px;
     cursor: pointer;
+    margin-right: 10px;
 }
 
 button:hover {
@@ -42,6 +56,18 @@ button:hover {
     border-radius: 50%;
 }
 
+.game-saving {
+    border: 1px solid #4CAF50;
+    padding: 20px;
+    border-radius: 8px;
+    background-color: #e8f5e9;
+}
+
+.game-saving h2 {
+    color: #4CAF50;
+    margin-top: 0;
+}
+
 .error {
     color: red;
     padding: 10px;
@@ -53,6 +79,7 @@ button:hover {
 .loading {
     color: #007bff;
     font-style: italic;
+    padding: 10px;
 }
 
 ul {

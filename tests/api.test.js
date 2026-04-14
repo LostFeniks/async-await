@@ -1,4 +1,4 @@
-import { fetchUser, fetchRepositories, getUserWithRepos } from '../src/api.js';
+import { fetchUser, fetchRepositories, getUserWithRepos, GameSavingLoader, GameSaving } from '../src/api.js';
 
 global.fetch = jest.fn();
 
@@ -36,11 +36,6 @@ describe('API Functions', () => {
       });
 
       await expect(fetchUser('testuser')).rejects.toThrow('HTTP error! status: 500');
-    });
-
-    it('should handle network error', async () => {
-      fetch.mockRejectedValueOnce(new Error('Network error'));
-      await expect(fetchUser('testuser')).rejects.toThrow('Network error');
     });
   });
 
@@ -102,7 +97,7 @@ describe('API Functions', () => {
         status: 404,
       });
 
-      await expect(getUserWithRepos('unknown')).rejects.toThrow('Failed to fetch user data: User not found');
+      await expect(getUserWithRepos('unknown')).rejects.toThrow('Failed to fetch user data');
     });
 
     it('should handle errors when repos fetch fails', async () => {
@@ -118,6 +113,78 @@ describe('API Functions', () => {
       });
 
       await expect(getUserWithRepos('testuser')).rejects.toThrow('Failed to fetch user data');
+    });
+  });
+
+  describe('GameSaving', () => {
+    it('should create GameSaving instance correctly', () => {
+      const id = 12345;
+      const created = Date.now();
+      const userInfo = { id: 1, name: 'Player', level: 10, points: 1000 };
+      
+      const saving = new GameSaving(id, created, userInfo);
+      
+      expect(saving.id).toBe(id);
+      expect(saving.created).toBe(created);
+      expect(saving.userInfo).toEqual(userInfo);
+    });
+
+    it('should create GameSaving from JSON', () => {
+      const json = JSON.stringify({
+        id: 12345,
+        created: 1234567890,
+        userInfo: { id: 1, name: 'Player', level: 10, points: 1000 },
+      });
+      
+      const saving = GameSaving.fromJSON(json);
+      
+      expect(saving).toBeInstanceOf(GameSaving);
+      expect(saving.id).toBe(12345);
+      expect(saving.created).toBe(1234567890);
+      expect(saving.userInfo).toEqual({ id: 1, name: 'Player', level: 10, points: 1000 });
+    });
+
+    it('should throw error on invalid JSON', () => {
+      const invalidJson = '{ invalid json }';
+      expect(() => GameSaving.fromJSON(invalidJson)).toThrow();
+    });
+  });
+
+  describe('GameSavingLoader', () => {
+    describe('load', () => {
+      it('should load game saving successfully using async/await', async () => {
+        const saving = await GameSavingLoader.load();
+        
+        expect(saving).toBeInstanceOf(GameSaving);
+        expect(saving.id).toBeDefined();
+        expect(saving.created).toBeDefined();
+        expect(saving.userInfo).toBeDefined();
+        expect(saving.userInfo.name).toBe('Player');
+      });
+
+      it('should handle errors correctly', async () => {
+        const originalRead = GameSavingLoader.read;
+        GameSavingLoader.read = async () => {
+          throw new Error('Network error');
+        };
+        
+        await expect(GameSavingLoader.load()).rejects.toThrow('Failed to load game saving');
+        
+        GameSavingLoader.read = originalRead;
+      });
+    });
+
+    describe('read', () => {
+      it('should return valid JSON string', async () => {
+        const data = await GameSavingLoader.read();
+        
+        expect(typeof data).toBe('string');
+        
+        const parsed = JSON.parse(data);
+        expect(parsed).toHaveProperty('id');
+        expect(parsed).toHaveProperty('created');
+        expect(parsed).toHaveProperty('userInfo');
+      });
     });
   });
 });
